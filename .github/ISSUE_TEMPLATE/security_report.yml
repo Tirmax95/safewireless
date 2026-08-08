@@ -1,0 +1,43 @@
+name: Security report
+description: Reportar un posible problema de seguridad (sin exploits ni secretos)
+title: "[SECURITY] "
+labels:
+  - security
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **No pegues tokens, contraseñas ni exploits completos aquí.**
+        Para detalles sensibles usa el canal descrito en `SECURITY.md`.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Resumen
+      description: Qué ocurre y por qué crees que es un problema de seguridad.
+      placeholder: Descripción breve del impacto...
+    validations:
+      required: true
+  - type: input
+    id: affected
+    attributes:
+      label: Commit / versión afectada
+      placeholder: sha o tag
+  - type: dropdown
+    id: severity_guess
+    attributes:
+      label: Severidad estimada
+      options:
+        - Crítica
+        - Alta
+        - Media
+        - Baja
+        - Desconocida
+    validations:
+      required: true
+  - type: checkboxes
+    id: private_followup
+    attributes:
+      label: Seguimiento privado
+      options:
+        - label: Enviaré detalles sensibles por el canal de SECURITY.md
+          required: true

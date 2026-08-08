@@ -1,0 +1,31 @@
+name: Repo hygiene
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene:
+    name: Secret & baseline checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run hygiene script
+        run: |
+          chmod +x ./scripts/check-repo-hygiene.sh
+          ./scripts/check-repo-hygiene.sh
+
+      - name: Ensure no .env is tracked
+        run: |
+          if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -v '\.env\.example'; then
+            echo "Tracked .env files are not allowed"
+            exit 1
+          fi
+          echo "No tracked .env files"
