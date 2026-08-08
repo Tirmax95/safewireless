@@ -48,7 +48,7 @@ Se documentan hallazgos y se implementan correcciones preventivas en este mismo 
 ### A-05 — Sin Dependabot / actualización de dependencias (Media)
 
 - **Riesgo:** cuando existan dependencias, no habrá alertas automáticas de CVEs.
-- **Corrección:** `.github/dependabot.yml` preparado para npm, pip, github-actions y docker.
+- **Corrección:** `.github/dependabot.yml` activo para `github-actions`; plantillas comentadas para npm/pip/docker cuando existan manifiestos.
 
 ### A-06 — Salud comunitaria baja (Media)
 

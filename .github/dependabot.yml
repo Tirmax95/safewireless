@@ -1,6 +1,6 @@
 version: 2
 updates:
-  # GitHub Actions — activo desde ya
+  # Activo desde ya (el workflow de higiene usa Actions)
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -10,30 +10,32 @@ updates:
       - dependencies
       - security
 
-  # Listos para cuando exista código Node/Python/Docker
-  - package-ecosystem: npm
-    directory: /
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 10
-    labels:
-      - dependencies
-      - security
+  # Descomenta cuando exista package.json en la raíz (o ajusta directory)
+  # - package-ecosystem: npm
+  #   directory: /
+  #   schedule:
+  #     interval: weekly
+  #   open-pull-requests-limit: 10
+  #   labels:
+  #     - dependencies
+  #     - security
 
-  - package-ecosystem: pip
-    directory: /
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 10
-    labels:
-      - dependencies
-      - security
+  # Descomenta cuando exista requirements.txt / pyproject.toml
+  # - package-ecosystem: pip
+  #   directory: /
+  #   schedule:
+  #     interval: weekly
+  #   open-pull-requests-limit: 10
+  #   labels:
+  #     - dependencies
+  #     - security
 
-  - package-ecosystem: docker
-    directory: /
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
-    labels:
-      - dependencies
-      - security
+  # Descomenta cuando exista Dockerfile
+  # - package-ecosystem: docker
+  #   directory: /
+  #   schedule:
+  #     interval: weekly
+  #   open-pull-requests-limit: 5
+  #   labels:
+  #     - dependencies
+  #     - security
