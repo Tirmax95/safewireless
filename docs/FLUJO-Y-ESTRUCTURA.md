@@ -3,7 +3,8 @@
 Documento de referencia del repositorio [`Tirmax95/safewireless`](https://github.com/Tirmax95/safewireless).
 
 Describe el estado real del código, la estructura de carpetas y el flujo de trabajo.  
-Última revisión basada en el commit `9b29977` (`main`) y la adición de esta documentación.
+Última revisión: documentación de estructura + controles de higiene/seguridad del repositorio.  
+Ver también: [Auditoría de seguridad y mejoras](./AUDITORIA-SEGURIDAD-Y-MEJORAS.md).
 
 ---
 
@@ -31,9 +32,20 @@ Cualquier flujo de “producto” (usuario → app → backend → datos) **aún
 
 ```text
 safewireless/
-├── README.md                      # Identidad mínima del proyecto
-└── docs/
-    └── FLUJO-Y-ESTRUCTURA.md      # Este documento (flujo + estructura)
+├── README.md                              # Identidad y enlaces
+├── SECURITY.md                            # Política de reporte de vulnerabilidades
+├── .env.example                           # Contrato de variables (sin secretos)
+├── .editorconfig                          # Formato de archivos
+├── .gitignore                             # Ignora secretos, deps y basura
+├── docs/
+│   ├── FLUJO-Y-ESTRUCTURA.md              # Este documento
+│   └── AUDITORIA-SEGURIDAD-Y-MEJORAS.md   # Hallazgos y correcciones
+├── scripts/
+│   └── check-repo-hygiene.sh              # Checks locales / CI
+└── .github/
+    ├── dependabot.yml                     # Updates automáticos
+    ├── workflows/repo-hygiene.yml         # CI de higiene
+    └── ISSUE_TEMPLATE/security_report.yml # Plantilla de reporte
 ```
 
 ### 2.2 Archivos y carpetas, uno por uno
@@ -41,21 +53,31 @@ safewireless/
 #### `README.md` (raíz)
 
 - **Rol:** Punto de entrada humano del repositorio.
-- **Contenido actual:** un único encabezado Markdown: `# safewireless`.
-- **Qué implica:** no hay instrucciones de instalación, arranque, arquitectura ni contribución todavía.
+- **Contenido actual:** identidad, enlaces a docs/seguridad y comando de higiene.
 - **Quién lo usa:** cualquiera que abra el repo en GitHub o lo clone localmente.
+
+#### `SECURITY.md`
+
+- **Rol:** Canal y reglas para reportar vulnerabilidades de forma responsable.
+
+#### `.gitignore` / `.env.example` / `.editorconfig`
+
+- **Rol:** Prevenir commits de secretos, definir contrato de env y unificar formato.
 
 #### `docs/`
 
-- **Rol:** Documentación de diseño y operación del proyecto.
-- **Contenido actual:** este archivo (`FLUJO-Y-ESTRUCTURA.md`).
-- **Convención sugerida:** mantener aquí guías largas (arquitectura, flujos, ADRs, runbooks) y dejar el `README.md` como resumen corto con enlaces.
+- **Rol:** Documentación de diseño, operación y auditoría.
+- **Contenido actual:** este archivo + `AUDITORIA-SEGURIDAD-Y-MEJORAS.md`.
+- **Convención:** guías largas aquí; `README.md` como resumen con enlaces.
 
 #### `docs/FLUJO-Y-ESTRUCTURA.md`
 
 - **Rol:** Fuente de verdad sobre estructura y flujos mientras el proyecto crece.
-- **Alcance:** estado actual + mapa de cómo encajarán piezas futuras cuando se agreguen.
 - **Mantenimiento:** actualizar este archivo cuando se añadan carpetas, servicios o flujos reales.
+
+#### `scripts/check-repo-hygiene.sh` y `.github/`
+
+- **Rol:** Automatizar checks anti-secretos, Dependabot y plantillas de seguridad.
 
 ### 2.3 Lo que aún no existe (y por qué importa)
 
@@ -65,11 +87,12 @@ Estas piezas son habituales en un proyecto de software y **hoy no están present
 | --- | --- | --- |
 | Código fuente (`src/`, `app/`, etc.) | Ausente | No hay runtime que ejecutar |
 | Dependencias (`package.json`, `requirements.txt`, `go.mod`, …) | Ausente | No hay instalación de libs |
-| Tests | Ausente | No hay verificación automatizada |
-| CI/CD (`.github/workflows/`) | Ausente | No hay pipeline de build/test |
+| Tests de aplicación | Ausente | No hay verificación de producto |
+| CI de higiene (`.github/workflows/repo-hygiene.yml`) | Presente | Anti-secretos / baseline |
 | Contenedores (`Dockerfile`, `compose`) | Ausente | No hay empaquetado/despliegue local |
-| Config / secretos de ejemplo (`.env.example`) | Ausente | No hay contrato de variables |
-| Licencia (`LICENSE`) | Ausente | Uso/redistribución no declarados |
+| Config / secretos de ejemplo (`.env.example`) | Presente | Contrato sin secretos reales |
+| Controles de higiene (`.gitignore`, SECURITY, Dependabot) | Presente | Mitigan fugas futuras |
+| Licencia (`LICENSE`) | Ausente | Uso/redistribución no declarados (decisión del owner) |
 
 ---
 
@@ -232,12 +255,13 @@ Interpretación hoy:
 
 Cuando se añada código real, completar y marcar:
 
+- [x] Añadir `.env.example`, `.gitignore`, `SECURITY.md` y CI de higiene.
+- [ ] Elegir y añadir `LICENSE`.
 - [ ] Definir stack (lenguaje, framework, empaquetado).
 - [ ] Crear punto de entrada ejecutable (script `dev` / `start`).
-- [ ] Añadir `.env.example` con variables documentadas.
-- [ ] Añadir tests mínimos y cómo correrlos.
-- [ ] Añadir CI básica (lint + test en PR).
-- [ ] Actualizar `README.md` con instalación y arranque.
+- [ ] Añadir tests de aplicación mínimos y cómo correrlos.
+- [ ] Ampliar CI con lint + test de producto en PR.
+- [ ] Actualizar `README.md` con instalación y arranque de la app.
 - [ ] Actualizar este archivo con el flujo de request real (endpoints, módulos, datos).
 
 ---
